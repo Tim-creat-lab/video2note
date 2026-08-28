@@ -1,0 +1,20 @@
+# 密钥(绝不上传)
+.env
+
+# 配置(含个人路径)
+config.toml
+
+# 工具链(setup_tools.py 可重建)
+venv/
+ffmpeg/
+whisper/
+models/
+
+# 产物
+output/
+input/
+
+# 缓存
+__pycache__/
+*.pyc
+_dl_*/

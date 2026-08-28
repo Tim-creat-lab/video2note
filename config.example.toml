@@ -1,0 +1,26 @@
+# video2note 配置文件
+# 使用前:cp config.example.toml config.toml,按需修改
+# 输入二选一:填 url(B 站链接,直接粘贴)或 local_file(本地视频,放进 video_dir 目录)
+# 命令行参数优先级高于本文件: video2note.py <链接或视频路径>
+
+[input]
+url = "https://www.bilibili.com/video/BV1atCRYsE7x/?spm_id_from=333.337.search-card.all.click&vd_source=68b6d6cc9cab6737e7a62881421a0d11"
+local_file = ""                          # 如 "lecture01.mp4",也可写完整路径
+
+[paths]
+output_dir = "output"                    # 产物输出根目录(相对项目根目录,也可写绝对路径)
+video_dir = "input"           # 本地视频存放目录
+
+[network]
+proxy = "http://127.0.0.1:7897"          # Gemini 调用使用的代理(供 Agent 配图注时使用)
+
+[asr]
+model = "models/ggml-small.bin"          # 可换 ggml-medium.bin(更准,慢约 3 倍)
+# language: zh=中文强制; auto=自动检测(中英混合课程推荐)
+language = "auto"
+threads = 8
+
+[keyframes]
+min_scene_sec = 2.0                      # 短于此秒数的场景视为动画过渡,跳过
+dedup_threshold = 0.06                   # 相邻帧相似度去重阈值,越小越严格
+content_threshold = 27                   # 场景检测灵敏度,越小越敏感(截图变多)
